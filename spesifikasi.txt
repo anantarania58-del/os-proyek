@@ -1,27 +1,19 @@
-SPESIFIKASI KOMPUTER
-====================
+=== SPESIFIKASI KOMPUTER ===
 
-CPU:
+=== CPU ===
+Architecture:                            x86_64
 CPU(s):                                  8
 On-line CPU(s) list:                     0-7
 Model name:                              Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz
-Thread(s) per core:                      2
-Core(s) per socket:                      4
 NUMA node0 CPU(s):                       0-7
 
-Jumlah thread:
+=== JUMLAH THREAD ===
 8
 
-RAM:
+=== RAM ===
                total        used        free      shared  buff/cache   available
-Mem:           7.6Gi       1.4Gi       5.8Gi        49Mi       678Mi       6.2Gi
+Mem:           7.6Gi       936Mi       6.3Gi        49Mi       673Mi       6.7Gi
 Swap:          2.0Gi        12Ki       2.0Gi
 
-Docker:
+=== VERSI DOCKER ===
 Docker version 29.10.1, build c48360f
-
-Ubuntu:
-Distributor ID:	Ubuntu
-Description:	Ubuntu 26.04.1 LTS
-Release:	26.04
-Codename:	resolute
