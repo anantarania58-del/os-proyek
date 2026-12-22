@@ -1,0 +1,13 @@
+# Perbandingan Container dan Virtual Machine Berdasarkan Praktikum
+
+Container dan Virtual Machine (VM) merupakan teknologi yang digunakan untuk menjalankan aplikasi dalam lingkungan yang terisolasi. Keduanya memiliki fungsi yang hampir sama, tetapi mempunyai cara kerja dan penggunaan sumber daya yang berbeda.
+
+Berdasarkan praktikum yang telah dilakukan menggunakan Docker di Ubuntu WSL, container memiliki keunggulan dalam hal penggunaan sumber daya dan kecepatan menjalankan aplikasi. Container menggunakan kernel sistem operasi host yang sama, tetapi proses dan lingkungan aplikasinya diisolasi menggunakan teknologi seperti namespace. Pada praktikum, hal ini terlihat ketika proses di dalam container memiliki PID 1 meskipun dijalankan dari sistem host.
+
+Selain itu, container dapat mengatur penggunaan sumber daya melalui cgroups. Pengujian menggunakan parameter `--cpus=1` dan `--cpus=0.5` menunjukkan bahwa penggunaan CPU dapat dibatasi. Ketika batas CPU dikurangi, proses tetap berjalan, tetapi kemampuan pemrosesannya menjadi lebih terbatas. Berbeda dengan CPU, pembatasan memori menggunakan `--memory=128m` dapat menyebabkan proses dihentikan apabila kebutuhan memorinya melebihi batas yang ditentukan. Hal ini terlihat dari hasil pengujian dengan exit code 137 dan status OOMKilled bernilai true.
+
+Pada pengujian berikutnya, Docker digunakan untuk menjalankan Ollama dan model bahasa Qwen 2.5 0.5B. Pengukuran dilakukan untuk mengamati waktu pemuatan model, kecepatan token, penggunaan memori, serta page fault. Hasil pengamatan menunjukkan bahwa kinerja pemuatan model dapat dipengaruhi oleh kondisi memori dan cache sistem.
+
+Sementara itu, Virtual Machine bekerja dengan menyediakan lingkungan komputer virtual yang dapat menjalankan sistem operasi sendiri. VM memiliki kernel sistem operasi tamu yang terpisah dari host. Karena itu, VM umumnya membutuhkan sumber daya lebih besar dibandingkan container, termasuk memori, penyimpanan, dan waktu untuk menjalankan sistem operasi.
+
+Dari hasil praktikum, dapat disimpulkan bahwa container lebih ringan dan praktis untuk menjalankan aplikasi karena tidak perlu menjalankan sistem operasi sendiri. Container juga memungkinkan pengaturan sumber daya CPU dan memori secara langsung. Namun, VM tetap memiliki kelebihan ketika dibutuhkan lingkungan sistem operasi yang terpisah. Dengan demikian, pemilihan container atau VM bergantung pada kebutuhan aplikasi, tingkat isolasi, dan sumber daya komputer yang tersedia.

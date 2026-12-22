@@ -1,0 +1,31 @@
+# Proposal Proyek Akhir
+## Analisis Pengaruh Batas Memori dan Jumlah Thread terhadap Kinerja Container
+
+### 1. Tujuan
+Proyek ini bertujuan untuk mengetahui pengaruh perubahan kapasitas memori dan jumlah thread terhadap kinerja aplikasi yang dijalankan di dalam Docker container.
+
+### 2. Rencana Percobaan
+
+**Bagian A: Pengaruh Pengurangan Memori**
+
+Percobaan akan dilakukan dengan menjalankan aplikasi di dalam container menggunakan batas memori yang berbeda. Kapasitas memori akan dikurangi secara bertahap untuk mengamati perubahan kinerja aplikasi.
+
+Prediksi hasil:
+- Semakin kecil batas memori, semakin besar kemungkinan aplikasi mengalami keterbatasan sumber daya.
+- Penggunaan memori yang melebihi batas dapat menyebabkan proses dihentikan oleh mekanisme OOM Killer.
+- Page fault berpotensi meningkat ketika aplikasi mengalami tekanan memori.
+
+**Bagian B: Pengaruh Penambahan Jumlah Thread**
+
+Percobaan akan dilakukan dengan meningkatkan jumlah thread yang digunakan aplikasi untuk menjalankan pekerjaan secara bersamaan.
+
+Prediksi hasil:
+- Penambahan thread dapat meningkatkan kecepatan pemrosesan apabila CPU masih memiliki kapasitas yang cukup.
+- Jika jumlah thread terlalu banyak, persaingan penggunaan CPU dan context switching dapat meningkat.
+- Penambahan thread tidak selalu meningkatkan kinerja karena hasilnya bergantung pada kemampuan CPU dan jenis pekerjaan.
+
+### 3. Parameter Pengamatan
+Parameter yang akan diamati meliputi waktu eksekusi, penggunaan memori, kecepatan pemrosesan, page fault, dan context switching.
+
+### 4. Kesimpulan yang Diharapkan
+Melalui proyek ini diharapkan dapat diketahui hubungan antara pembatasan sumber daya dan kinerja container. Hasil percobaan akan digunakan untuk menentukan konfigurasi memori dan jumlah thread yang sesuai agar aplikasi dapat berjalan secara efisien.
